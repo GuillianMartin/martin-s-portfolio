@@ -118,13 +118,19 @@ function initCommissionGallery() {
     modal.className = "art-modal";
     modal.setAttribute("aria-hidden", "true");
     modal.innerHTML = `
-        <button class="art-modal__close" type="button" aria-label="Close image viewer">&times;</button>
+        <button class="art-modal__close" type="button" aria-label="Close image viewer">
+            <img src="assets/ex.png" alt="">
+        </button>
         <div class="art-modal__content" role="dialog" aria-modal="true" aria-label="Artwork viewer">
-            <button class="art-modal__nav art-modal__prev" type="button" aria-label="Previous page">&#8249;</button>
+            <button class="art-modal__nav art-modal__prev" type="button" aria-label="Previous page">
+                <img src="assets/arrow1.png" alt="">
+            </button>
             <div class="art-modal__image-wrap">
                 <img class="art-modal__image" src="" alt="">
             </div>
-            <button class="art-modal__nav art-modal__next" type="button" aria-label="Next page">&#8250;</button>
+            <button class="art-modal__nav art-modal__next" type="button" aria-label="Next page">
+                <img src="assets/arrow2.png" alt="">
+            </button>
         </div>
         <p class="art-modal__counter" aria-live="polite"></p>
     `;
@@ -137,6 +143,12 @@ function initCommissionGallery() {
     const counter = modal.querySelector(".art-modal__counter");
     let activeImages = [];
     let activeIndex = 0;
+
+    function bounceButton(button) {
+        button.classList.remove("is-bouncing");
+        void button.offsetWidth;
+        button.classList.add("is-bouncing");
+    }
 
     function showImage(index) {
         activeIndex = (index + activeImages.length) % activeImages.length;
@@ -197,15 +209,20 @@ function initCommissionGallery() {
 
     prevButton.addEventListener("click", event => {
         event.stopPropagation();
+        bounceButton(prevButton);
         showImage(activeIndex - 1);
     });
 
     nextButton.addEventListener("click", event => {
         event.stopPropagation();
+        bounceButton(nextButton);
         showImage(activeIndex + 1);
     });
 
-    closeButton.addEventListener("click", closeModal);
+    closeButton.addEventListener("click", () => {
+        bounceButton(closeButton);
+        window.setTimeout(closeModal, 180);
+    });
 
     modal.addEventListener("click", event => {
         if (event.target === modal) {
